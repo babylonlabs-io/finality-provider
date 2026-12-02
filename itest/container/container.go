@@ -96,6 +96,10 @@ func (m *Manager) RunBabylondResource(
 				"e2e": "babylond",
 			},
 			User: "root:root",
+			// babylond v1.1.0+ needs the BLS key password that `babylond testnet` sets.
+			Env: []string{
+				"BABYLON_BLS_PASSWORD=password",
+			},
 			Mounts: []string{
 				fmt.Sprintf("%s/:/home/", mounthPath),
 			},
@@ -184,6 +188,10 @@ func (m *Manager) ExecCmd(t *testing.T, containerName string, command []string) 
 	require.Eventually(
 		t,
 		func() bool {
+			// Clear output from a failed attempt so its error text does not fail every retry.
+			outBuf.Reset()
+			errBuf.Reset()
+
 			exec, err := m.pool.Client.CreateExec(docker.CreateExecOptions{
 				Context:      ctx,
 				AttachStdout: true,

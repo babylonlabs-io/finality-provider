@@ -1,8 +1,6 @@
-run:
-  timeout: 5m
-
+version: "2"
 linters:
-  disable-all: true
+  default: none
   enable:
     - asasalint
     - asciicheck
@@ -26,7 +24,6 @@ linters:
     - goheader
     - gomodguard
     - goprintffuncname
-    - gosimple
     - govet
     - grouper
     - importas
@@ -47,35 +44,62 @@ linters:
     - rowserrcheck
     - sqlclosecheck
     - staticcheck
-    - stylecheck
-    - tenv
     - testableexamples
     - tparallel
-    - typecheck
     - unconvert
     - unparam
-    - usestdlibvars
     - unused
+    - usestdlibvars
+    - usetesting
     - wastedassign
     - whitespace
-#    - wrapcheck # we really should be using this, lax for now todo(lazar): unlax at somepoint, good practice
-
+  settings:
+    staticcheck:
+      # v1 stylecheck ran every check; quickfix (QF) checks did not exist in v1.
+      checks: ["all", "-ST1000", "-ST1020", "-ST1021", "-ST1022", "-QF*"]
+    usetesting:
+      # Same scope as the removed tenv linter.
+      os-setenv: true
+      os-chdir: false
+      os-create-temp: false
+      os-mkdir-temp: false
+      context-background: false
+      context-todo: false
+  exclusions:
+    generated: lax
+    presets:
+      - comments
+      - common-false-positives
+      - legacy
+      - std-error-handling
+    rules:
+      - linters:
+          - dupl
+          - errcheck
+          - gocyclo
+          - gosec
+          - nonamedreturns
+          - unparam
+        path: _test\.go
+      - linters:
+          - forbidigo
+        path-except: _test\.go
+      # Newer noctx flags net.Listen; v1 noctx did not.
+      - linters:
+          - noctx
+        text: net.Listen must not be called
+    paths:
+      - e2etest
+      - itest
+      - third_party$
+      - builtin$
+      - examples$
 issues:
   max-same-issues: 0
-  # Default: https://golangci-lint.run/usage/false-positives/#default-exclusions
-  exclude-dirs:
-    - e2etest
-    - itest
-  exclude-rules:
-    # Exclude some linters from running on tests files.
-    - path: _test\.go
-      linters:
-        - gocyclo
-        - errcheck
-        - dupl
-        - gosec
-        - nonamedreturns
-        - unparam
-    - path-except: _test\.go
-      linters:
-        - forbidigo
+formatters:
+  exclusions:
+    generated: lax
+    paths:
+      - third_party$
+      - builtin$
+      - examples$

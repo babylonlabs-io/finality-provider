@@ -1,4 +1,4 @@
-FROM golang:1.23-alpine AS builder
+FROM golang:1.26.11-alpine AS builder
 
 # Version to build. Default is the Git HEAD.
 ARG VERSION="HEAD"
@@ -36,12 +36,12 @@ RUN CGO_LDFLAGS="$CGO_LDFLAGS -lstdc++ -lm -lsodium" \
     make build
 
 # FINAL IMAGE
-FROM alpine:3.20 AS run
+FROM alpine:3.24 AS run
 
 RUN addgroup --gid 1138 -S finality-provider && adduser --uid 1138 -S finality-provider -G finality-provider
 
 # hadolint ignore=DL3018
-RUN apk add --no-cache bash curl jq && rm -rf /var/cache/apk/*
+RUN apk upgrade --no-cache && apk add --no-cache bash curl jq && rm -rf /var/cache/apk/*
 
 COPY --from=builder /go/src/github.com/babylonlabs-io/finality-provider/build/fpd /bin/fpd
 COPY --from=builder /go/src/github.com/babylonlabs-io/finality-provider/build/eotsd /bin/eotsd

@@ -37,6 +37,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
 ## Unreleased
 
+### Bug Fixes
+
+* [#TBD](https://github.com/babylonlabs-io/finality-provider/pull/TBD) fix: patch CVEs in the Docker image by bumping Go to 1.26.11, the runtime
+  base image to alpine 3.24, and vulnerable Go dependencies, including
+  babylon v1.1.0 (GHSA-7mm3-vfg8-7rg6, GHSA-869w-47c6-fq8q), cosmos-sdk
+  v0.50.14, cometbft v0.38.21, wasmd v0.54.1 (libwasmvm v2.2.4), lnd kvdb
+  v1.4.18 with lnd sqldb v1.0.14 (drops pgx v4), etcd v3.5.33, and the
+  test-only dockertest, docker/cli, and runc. x/crypto moves to v0.59.0,
+  which moves GO-2026-5932 to the deprecated x/crypto/openpgp module that
+  cosmos-sdk still imports (no fix)
+
 ## v1.0.4
 
 ### Bug Fixes

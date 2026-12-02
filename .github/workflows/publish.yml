@@ -10,19 +10,39 @@ on:
 
 jobs:
   lint_test:
-    uses: babylonlabs-io/.github/.github/workflows/reusable_go_lint_test.yml@v0.7.0
+    uses: babylonlabs-io/.github/.github/workflows/reusable_go_lint_test.yml@902082b8e5c0a1fed7be6980fa6a1b77fc005c06 # v0.23.0
     with:
-      go-version: '1.23'
-      go-lint-version: 'v1.60.2'
+      go-version: '1.26.11'
+      go-lint-version: 'v2.11.4'
       run-unit-tests: true
       run-integration-tests: true
       run-lint: true
       run-build: true
-      run-gosec: true
-      gosec-args: "-exclude-generated -exclude-dir=itest -exclude-dir=testutil ./..."
+      run-gosec: false
+
+  # The reusable gosec job runs Go 1.26.0 with GOTOOLCHAIN=local, which cannot
+  # load this module (go 1.26.10 is the lnd/kvdb v1.4.18 minimum).
+  gosec:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+        with:
+          persist-credentials: false
+      - name: Install Go
+        uses: actions/setup-go@40f1582b2485089dde7abd97c1529aa768e1baff # v5.6.0
+        with:
+          go-version: '1.26.11'
+      - name: Run gosec
+        run: |
+          go install github.com/securego/gosec/v2/cmd/gosec@v2.25.0
+          gosec -exclude-generated -exclude-dir=itest -exclude-dir=testutil ./...
 
   docker_pipeline:
-    needs: ["lint_test"]
+    needs: ["lint_test", "gosec"]
     uses: babylonlabs-io/.github/.github/workflows/reusable_docker_pipeline.yml@v0.10.2
     secrets: inherit
     with:

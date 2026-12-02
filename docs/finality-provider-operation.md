@@ -97,7 +97,7 @@ few months.
 
 ## 3. Install Finality Provider Toolset
 
-The finality provider toolset requires [Golang 1.23](https://go.dev/dl)
+The finality provider toolset requires [Golang 1.26.10 or later](https://go.dev/dl)
 to be installed.
 Please follow the installation instructions [here](https://go.dev/dl).
 You can verify the installation with the following command:

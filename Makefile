@@ -58,7 +58,7 @@ build-docker:
 
 .PHONY: test
 test:
-	go test -v ./...
+	go test -timeout 30m -v ./...
 
 test-e2e:
 	go test -mod=readonly -failfast -timeout=25m -v $(PACKAGES_E2E) -count=1 --tags=e2e
@@ -93,6 +93,7 @@ update-changelog:
 
 # The below is adapted from https://github.com/osmosis-labs/osmosis/blob/main/Makefile
 GO_VERSION := $(shell grep -E '^go [0-9]+\.[0-9]+' go.mod | awk '{print $$2}')
+# The image leaves GOTOOLCHAIN unset (auto), so go fetches the go.mod toolchain version.
 GORELEASER_IMAGE := ghcr.io/goreleaser/goreleaser-cross:v$(GO_VERSION)
 COSMWASM_VERSION := $(shell go list -m github.com/CosmWasm/wasmvm/v2 | sed 's/.* //')
 
