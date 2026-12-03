@@ -19,7 +19,7 @@ responsible for managing your EOTS keys and producing EOTS signatures.
 
 ## 1. Install Finality Provider Toolset
 
-The finality provider toolset requires [Golang 1.26.10](https://go.dev/dl) to be
+The finality provider toolset requires [Golang 1.26.11](https://go.dev/dl) to be
 installed. Please follow the installation instructions
 [here](https://go.dev/dl). You can verify the installation with the following
 command:
@@ -359,15 +359,15 @@ with:
 >   trusted sources. You can edit the `EOTSManagerAddress` in the configuration
 >   file of the finality provider to reference the address of the machine where
 >   `eotsd` is running
-> * setup HMAC to secure the communication between `eotsd` and `fpd`. 
->   See [HMAC Security](./hmac-security.md). 
+> * setup HMAC to secure the communication between `eotsd` and `fpd`.
+>   See [HMAC Security](./hmac-security.md).
 
 ## 3. Critical Assets
 
-The following assets **must** be backed up frequently to prevent loss of service 
+The following assets **must** be backed up frequently to prevent loss of service
 or funds:
 
-* **keyring-*** directory: Contains your EOTS private keys used for signing. 
+* **keyring-*** directory: Contains your EOTS private keys used for signing.
 Loss of these keys means:
   * Unable to sign finality signatures
   * Unable to recover your finality provider identity

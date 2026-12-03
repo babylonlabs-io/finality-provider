@@ -39,6 +39,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
 ### Bug Fixes
 
+* [#791](https://github.com/babylonlabs-io/finality-provider/pull/791) fix: patch CVEs in the finality-provider image and binaries: build with Go 1.26.11 (CVE-2026-97054), runtime image on Alpine 3.24 with `apk upgrade`, and bump babylon v4.2.0 (GO-2025-4157, GO-2025-4159, GO-2025-4211, GO-2025-4214), cometbft, grpc, x/net, x/text, x/crypto, otel, klauspost/compress, gorilla/websocket, go-jose, go-getter, msgpack, edwards25519, lnd/kvdb (drops pgx v4, GO-2026-5004, GO-2026-4518), etcd, runc, mapstructure, moby/sys/user and aws-sdk-go-v2 s3 (GO-2026-5764); remove the `.trivyignore` entries that match no module (GO-2026-5932 on the deprecated x/crypto/openpgp has no fix)
 * [#788](https://github.com/babylonlabs-io/finality-provider/pull/788) fix: build with the Go 1.26.10 toolchain for the crypto/x509 CA-distrust fix (CVE-2026-111943, GO-2026-6809); bump sonic to v1.15.0 for Go 1.26 toolchain compatibility
 * [#779](https://github.com/babylonlabs-io/finality-provider/pull/779) fix: use `syscall.Stdin` to avoid gosec G115 uintptr->int overflow warning in `term.ReadPassword`
 * [#777](https://github.com/babylonlabs-io/finality-provider/pull/777) fix: align pubrand and proof indexing with actual block heights
