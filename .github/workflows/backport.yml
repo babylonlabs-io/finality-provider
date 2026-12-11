@@ -19,7 +19,7 @@ on:
 
 jobs:
   backport:
-    runs-on: ubuntu-latest
+    runs-on: { group: static-egress-public, labels: [ubuntu-24.04-2core-static-public] }
     permissions:
       contents: write
       pull-requests: write
